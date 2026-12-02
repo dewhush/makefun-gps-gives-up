@@ -1,9 +1,6 @@
-// GPS surrender line: the device itself giving up, written for the judge.
-import { mkdirSync as ensureDir, writeFileSync as putFile } from "node:fs";
+// Where the GPS Finally Gives Up — writes the surrender line to the output dir
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const surrender = "You have arrived at wherever this is. Honestly, I have no idea where we are either.";
-const targetDir = "/output";
-
-ensureDir(targetDir, { recursive: true });
-putFile(targetDir + "/entry.txt", surrender, "utf8");
-console.log("surrender written:", surrender);
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(out, { recursive: true });
+writeFileSync(`${out}/entry.txt`, "You have arrived at wherever this is. Honestly, I have no idea where we are either.\n");
